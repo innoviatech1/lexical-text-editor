@@ -81,6 +81,15 @@ const editorTheme: EditorThemeClasses = {
     function: "lexical-code-token-function",
     operator: "lexical-code-token-operator",
     punctuation: "lexical-code-token-punctuation",
+    // Common Prism token types the base 7 above don't cover — mapped onto the
+    // closest existing class so unsupported types still get a sensible color
+    // instead of falling back to plain text color.
+    boolean: "lexical-code-token-number",
+    builtin: "lexical-code-token-keyword",
+    "class-name": "lexical-code-token-function",
+    regex: "lexical-code-token-string",
+    tag: "lexical-code-token-keyword",
+    "attr-name": "lexical-code-token-string",
   },
 }
 

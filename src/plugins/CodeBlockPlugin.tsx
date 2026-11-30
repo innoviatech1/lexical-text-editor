@@ -8,7 +8,22 @@ import {
   SELECTION_CHANGE_COMMAND,
 } from "lexical";
 import { $setBlocksType } from "@lexical/selection";
-import { $createCodeNode, $isCodeNode } from "@lexical/code";
+import {
+  $createCodeNode,
+  $isCodeNode,
+  registerCodeHighlighting,
+} from "@lexical/code";
+// Extra Prism grammars beyond the set @lexical/code bundles (which covers
+// js/ts/python/java/cpp/c/css/sql/rust/swift/markdown/etc.). These augment the
+// same global Prism instance, so loading them here extends language support to
+// the whole dropdown. markup-templating must come before php (its dependency);
+// everything else must load after prismjs main, which @lexical/code imports.
+import "prismjs/components/prism-markup-templating.js";
+import "prismjs/components/prism-csharp.js";
+import "prismjs/components/prism-php.js";
+import "prismjs/components/prism-ruby.js";
+import "prismjs/components/prism-go.js";
+import "prismjs/components/prism-kotlin.js";
 import { useEffect, useRef, useState } from "react";
 import { mergeRegister } from "@lexical/utils";
 import { CODE_BLOCK_LANGUAGES, LOW_PRIORIRTY } from "../constants";
@@ -46,6 +61,9 @@ export default function CodeBlockPlugin() {
 
   useEffect(() => {
     return mergeRegister(
+      // Prism-based syntax highlighting: without this, CodeHighlightNode
+      // tokens are never assigned and every language renders as plain text.
+      registerCodeHighlighting(editor),
       editor.registerUpdateListener(({ editorState }) => {
         editorState.read(() => {
           updateState();
